@@ -6,6 +6,12 @@ export const projects = [
     Date: "October 2025",
     brief:
       "FinEase is a money management site. Here you can add your old transactions, list your income & expense sources. It is useful because it helps you track your statistics.",
+    features: [
+      "Interactive spending dashboard with income and expense summaries.",
+      "Secure user authentication and real-time transaction tracking.",
+      "Financial charts and analytics for smarter budgeting decisions.",
+      "Responsive mobile-first design with fast data entry forms.",
+    ],
     stack: [
       { icon: "fa-brands fa-react text-[#61DAFB]", text: "React.js" },
       { icon: "fa-solid fa-leaf text-[#47A248]", text: "MongoDB" },
@@ -36,6 +42,12 @@ export const projects = [
     Date: "October 2025",
     brief:
       "TicketBari is a ticket booking site with role-based authentication. Users can buy tickets, vendors can add tickets, admins can approve/reject tickets and flag fraud vendors. Includes a role-based dashboard and integrated Stripe payment system.",
+    features: [
+      "Role-specific dashboards for customers, vendors, and admin users.",
+      "Stripe checkout integration for secure ticket purchases.",
+      "Ticket approval workflow and fraud monitoring tools.",
+      "Vendor management with dynamic event listings and search.",
+    ],
     stack: [
       { icon: "fa-brands fa-react text-[#61DAFB]", text: "React.js" },
       { icon: "fa-solid fa-wind text-[#38B2AC]", text: "Tailwind CSS" },
@@ -67,6 +79,12 @@ export const projects = [
     Date: "October 2025",
     brief:
       "English Janala is a frontend project: an English learning platform. No authentication, but you can learn English vocabulary and use the search functionality to find desired words.",
+    features: [
+      "Searchable vocabulary library with clean word discovery.",
+      "Minimal learning UI designed for fast lesson browsing.",
+      "Responsive layout that works smoothly on mobile and desktop.",
+      "Instant word suggestions and easy navigation across lessons.",
+    ],
     stack: [
       { icon: "fa-brands fa-html5 text-orange-500", text: "HTML" },
       { icon: "fa-brands fa-css3-alt text-[#264de4]", text: "CSS" },

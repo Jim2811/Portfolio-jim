@@ -60,7 +60,7 @@ const ProjectDetails = ({ projects }) => {
               </div>
 
               {/* Project Info */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16 items-start">
+              <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 mb-16 items-start">
                 <div className="rounded-[2rem] border border-gray-200/70 dark:border-gray-700/70 bg-white/70 dark:bg-surface-dark/70 p-8 shadow-xl shadow-purple-900/5 backdrop-blur-xl">
                   <div className="flex items-center gap-3 mb-4 flex-wrap">
                     <span className="px-3 py-1 rounded-full text-xs font-semibold bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300 border border-purple-200 dark:border-purple-800/50">
@@ -116,16 +116,32 @@ const ProjectDetails = ({ projects }) => {
                       </a>
                     )}
                   </div>
+
+                  {project.features?.length > 0 && (
+                    <div className="mt-8 rounded-2xl border border-gray-200 dark:border-gray-700/70 bg-white/80 dark:bg-[#120b20] p-6">
+                      <h3 className="text-base font-semibold uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400 mb-4">
+                        Key Features
+                      </h3>
+                      <ul className="grid gap-3 text-sm text-gray-700 dark:text-gray-200">
+                        {project.features.map((feature, index) => (
+                          <li key={index} className="flex gap-3">
+                            <span className="mt-1 h-2.5 w-2.5 rounded-full bg-gradient-to-r from-purple-600 to-pink-500 flex-shrink-0"></span>
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
 
-                <div className="relative w-full h-64 sm:h-[28rem] rounded-[2rem] overflow-hidden shadow-2xl border border-white/20 dark:border-gray-700/40">
+                <div className="relative w-full h-[34rem] sm:h-[42rem] rounded-[2rem] overflow-hidden shadow-2xl border border-white/20 dark:border-gray-700/40 bg-slate-950/10">
                   <img
                     src={project.image}
                     alt={project.name}
-                    className="w-full h-full object-cover"
+                    className="absolute inset-0 w-full h-full object-contain object-center bg-slate-950/10"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
-                  <div className="absolute bottom-0 left-0 right-0 p-6">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent"></div>
+                  <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/70 to-transparent">
                     <p className="text-sm font-semibold uppercase tracking-[0.25em] text-purple-200">Featured Build</p>
                     <p className="mt-2 text-2xl font-bold text-white">{project.name}</p>
                   </div>
