@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
-import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
+import { Card, CardHeader, CardTitle } from "./ui/card";
 import { Link } from "react-router-dom";
+import { projects } from "../lib/projects";
 
 export default function Projects() {
   const containerVariants = {
@@ -17,57 +18,6 @@ export default function Projects() {
     hidden: { opacity: 0, y: 50 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
   };
-
-  const projects = [
-    {
-      id: 1,
-      name: "FinEase",
-      brief:
-        "FinEase is a money management site. Here you can add your old transactions, list your income & expense sources. It is useful because it helps you track your statistics.",
-      stack: [
-        "React",
-        "MongoDB",
-        "Express",
-        "Firebase",
-        "Axios",
-        "Recharts",
-        "TailwindCSS",
-        "DaisyUI",
-      ],
-      image: "https://i.postimg.cc/X7mnQ62j/fin-Ease.png",
-    },
-    {
-      id: 2,
-      name: "TicketBari",
-      brief:
-        "TicketBari is a ticket booking site with role-based authentication. Users can buy tickets, vendors can add tickets, admins can approve/reject tickets and flag fraud vendors. Includes a role-based dashboard and integrated Stripe payment system.",
-      stack: [
-        "React",
-        "TailwindCSS",
-        "DaisyUI",
-        "Express",
-        "MongoDB",
-        "Stripe API",
-        "Firebase",
-        "Axios",
-        "Recharts",
-        "TanStack Query",
-      ],
-      url: "",
-      github: "",
-      image: "https://i.postimg.cc/CKNTy347/ticket-Bari.png",
-    },
-    {
-      id: 3,
-      name: "English Janala",
-      brief:
-        "English Janala is a frontend project: an English learning platform. No authentication, but you can learn English vocabulary and use the search functionality to find desired words.",
-      stack: ["HTML", "CSS", "JavaScript", "TailwindCSS"],
-      url: "",
-      github: "",
-      image: "https://i.postimg.cc/jdJpqwXR/english-Janala.png",
-    },
-  ];
 
   return (
     <section className="relative py-24 px-6 lg:px-12" id="projects">
@@ -97,62 +47,101 @@ export default function Projects() {
           </p>
         </motion.div>
 
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          {projects.map((project) => (
-            <motion.div
-              key={project.id}
-              variants={itemVariants}
-              whileHover={{ y: -10 }}
-              transition={{ type: "spring", stiffness: 300 }}
-              className="flex"
-            >
-              <Card className="flex flex-col h-[520px] w-full bg-white dark:bg-[#160d29] rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-lg hover:shadow-purple-500/10 transition-all duration-300 group">
-                {/* Image */}
-                <div className="h-48 w-full overflow-hidden relative">
-                  <img
-                    src={project.image}
-                    alt={project.name}
-                    className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
-                  />
-                </div>
-
-                {/* Content */}
-                <CardHeader className="p-6 flex flex-col flex-grow">
-                  <CardTitle className="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
-                    {project.name}
-                  </CardTitle>
-                  <p className="text-gray-600 h-16 dark:text-gray-400 text-sm mb-4 line-clamp-3">
-                    {project.brief}
-                  </p>
-                  <div className="flex flex-wrap gap-2 mb-6 mt-auto">
-                    {project.stack.map((tech, index) => (
-                      <span
-                        key={index}
-                        className="px-2 py-1 text-xs font-medium rounded-md bg-purple-50 text-purple-700 dark:bg-purple-900/20 dark:text-purple-300 border border-purple-100 dark:border-purple-800/30"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+        <div className="relative">
+          <motion.div
+            className="flex gap-6 overflow-x-auto px-4 pb-4 md:px-6 snap-x snap-mandatory overflow-y-hidden scroll-smooth custom-scrollbar"
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+          >
+            {projects.map((project) => (
+              <motion.div
+                key={project.id}
+                variants={itemVariants}
+                whileHover={{ y: -10 }}
+                transition={{ type: "spring", stiffness: 300 }}
+                className="snap-start flex-shrink-0 w-[320px] md:w-[360px] xl:w-[380px]"
+              >
+                <Card className="flex h-full min-h-[560px] w-full flex-col bg-white dark:bg-[#160d29] rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-lg hover:shadow-purple-500/10 transition-all duration-300 group">
+                  <div className="w-full aspect-[16/10] overflow-hidden relative">
+                    <img
+                      src={project.image}
+                      alt={project.name}
+                      className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+                    />
                   </div>
 
-                  <Link
-                    to={`/project-${project.id}`}
-                    className="w-full py-2.5 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 text-white font-medium text-center shadow-lg shadow-purple-500/20 hover:shadow-purple-500/40 hover:opacity-90 transition-all duration-300 flex items-center justify-center gap-2"
-                  >
-                    View Details{" "}
-                    <i className="fa-solid fa-arrow-right text-sm"></i>
-                  </Link>
-                </CardHeader>
-              </Card>
-            </motion.div>
-          ))}
-        </motion.div>
+                  <CardHeader className="p-6 flex flex-col flex-1">
+                    <CardTitle className="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+                      {project.name}
+                    </CardTitle>
+                    <div className="flex-1 min-h-0 overflow-y-auto pr-1">
+                      <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-4">
+                        {project.brief}
+                      </p>
+                      <div className="flex flex-wrap gap-2 mb-6">
+                        {project.stack?.map((tech, index) => (
+                          <span
+                            key={index}
+                            className="inline-flex items-center gap-2 px-2 py-1 text-xs font-medium rounded-md bg-purple-50 text-purple-700 dark:bg-purple-900/20 dark:text-purple-300 border border-purple-100 dark:border-purple-800/30"
+                          >
+                            {tech.icon && (
+                              <i className={`${tech.icon} text-xs`} aria-hidden="true"></i>
+                            )}
+                            {tech.text}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="mt-4 grid grid-cols-1 gap-2">
+                      {project.url ? (
+                        <a
+                          href={project.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="w-full rounded-lg border border-purple-200 bg-purple-50 px-3 py-2.5 text-center text-sm font-semibold text-purple-700 transition hover:-translate-y-0.5 hover:bg-purple-100 dark:border-purple-800/50 dark:bg-purple-900/20 dark:text-purple-300"
+                        >
+                          <i className="fa-solid fa-arrow-up-right-from-square mr-2"></i>
+                          Live Preview
+                        </a>
+                      ) : (
+                        <span className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2.5 text-center text-sm font-semibold text-gray-500 dark:border-gray-700 dark:bg-gray-800/70 dark:text-gray-400">
+                          Live Preview Unavailable
+                        </span>
+                      )}
+
+                      <Link
+                        to={`/project/${project.id}`}
+                        className="w-full rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 px-3 py-2.5 text-center text-sm font-semibold text-white shadow-lg shadow-purple-500/20 transition hover:-translate-y-0.5 hover:shadow-purple-500/40"
+                      >
+                        <i className="fa-solid fa-circle-info mr-2"></i>
+                        View Details
+                      </Link>
+
+                      {project.github ? (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-center text-sm font-semibold text-gray-700 transition hover:-translate-y-0.5 hover:border-pink-400 hover:text-pink-600 dark:border-gray-700 dark:bg-[#110a1f] dark:text-gray-200"
+                        >
+                          <i className="fa-brands fa-github mr-2"></i>
+                          Git Repo
+                        </a>
+                      ) : (
+                        <span className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2.5 text-center text-sm font-semibold text-gray-500 dark:border-gray-700 dark:bg-gray-800/70 dark:text-gray-400">
+                          Git Repo Unavailable
+                        </span>
+                      )}
+                    </div>
+                  </CardHeader>
+                </Card>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -2,14 +2,56 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: light;
+  --bg: #f7f2ff;
+  --surface: #ffffff;
+  --surface-2: #efe5ff;
+  --text: #150d26;
+  --muted: #655b79;
+  --border: #e8defc;
+  --accent: #7c3aed;
+  --accent-2: #ec4899;
+  --accent-3: #0ea5e9;
+  --shadow: rgba(102, 51, 153, 0.12);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #06030c;
+  --surface: #140b25;
+  --surface-2: #24153e;
+  --text: #f7f1ff;
+  --muted: #c9bce6;
+  --border: #3b2b56;
+  --accent: #a855f7;
+  --accent-2: #f472b6;
+  --accent-3: #38bdf8;
+  --shadow: rgba(0, 0, 0, 0.35);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, rgba(124, 58, 237, 0.16), transparent 28%),
+              radial-gradient(circle at bottom right, rgba(236, 72, 153, 0.16), transparent 30%),
+              var(--bg);
+  color: var(--text);
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+#root {
+  min-height: 100vh;
+}
+
 .bg-grid {
   background-size: 40px 40px;
-  background-image: linear-gradient(to right, rgba(128, 90, 213, 0.05) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(128, 90, 213, 0.05) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(124, 58, 237, 0.07) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(124, 58, 237, 0.07) 1px, transparent 1px);
 }
 .dark .bg-grid {
-  background-image: linear-gradient(to right, rgba(128, 90, 213, 0.1) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(128, 90, 213, 0.1) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(168, 85, 247, 0.14) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(168, 85, 247, 0.14) 1px, transparent 1px);
 }
 
 @keyframes float {
@@ -38,6 +80,30 @@
 }
 .animate-float-slow {
   animation: float 6s ease-in-out 1s infinite;
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(124, 58, 237, 0.6) rgba(241, 245, 249, 0.9);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  height: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.9);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.7);
+  border-radius: 9999px;
+  border: 3px solid rgba(241, 245, 249, 0.9);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 58, 237, 0.85);
 }
 
 html {

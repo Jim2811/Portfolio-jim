@@ -1,24 +1,53 @@
 import { motion } from 'framer-motion';
-import { useState } from 'react';
+import emailjs from '@emailjs/browser';
+import { useRef, useState } from 'react';
 
 export default function Contact() {
+  const formRef = useRef(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     message: ''
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [statusMessage, setStatusMessage] = useState('');
+  const [statusType, setStatusType] = useState('idle');
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
+    setFormData((prev) => ({
+      ...prev,
       [e.target.name]: e.target.value
-    });
+    }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert('Message sent successfully!');
-    setFormData({ name: '', email: '', message: '' });
+    setStatusMessage('');
+    setStatusType('idle');
+
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+
+    if (!publicKey || !serviceId || !templateId) {
+      setStatusType('error');
+      setStatusMessage('Email delivery is not configured yet. Please add your EmailJS credentials in the environment settings.');
+      return;
+    }
+
+    try {
+      setIsSubmitting(true);
+      await emailjs.sendForm(serviceId, templateId, formRef.current, publicKey);
+      setStatusType('success');
+      setStatusMessage('Message sent successfully! I will get back to you soon.');
+      setFormData({ name: '', email: '', message: '' });
+    } catch (error) {
+      console.error('Email send failed:', error);
+      setStatusType('error');
+      setStatusMessage('Sorry, something went wrong. Please email me directly at rukhsathossain2811@gmail.com.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -104,13 +133,13 @@ export default function Contact() {
               <div className="flex-1">
                 <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-3">Social Profiles</h3>
                 <div className="flex items-center gap-4">
-                  <a className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-blue-600 hover:text-white transition-all duration-300" href="#" title="Facebook">
+                  <a className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-blue-600 hover:text-white transition-all duration-300" href="https://www.facebook.com/rukhsat.ruksathossain/" title="Facebook" target="_blank" rel="noreferrer">
                     <i className="fa-brands fa-facebook-f"></i>
                   </a>
-                  <a className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-blue-500 hover:text-white transition-all duration-300" href="#" title="LinkedIn">
+                  <a className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-blue-500 hover:text-white transition-all duration-300" href="https://www.linkedin.com/in/rukhsat-hossain-jim/" title="LinkedIn" target="_blank" rel="noreferrer">
                     <i className="fa-brands fa-linkedin-in"></i>
                   </a>
-                  <a className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-gray-900 transition-all duration-300" href="#" title="GitHub">
+                  <a className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-gray-900 transition-all duration-300" href="https://github.com/Jim2811" title="GitHub" target="_blank" rel="noreferrer">
                     <i className="fa-brands fa-github"></i>
                   </a>
                 </div>
@@ -127,7 +156,7 @@ export default function Contact() {
             <div className="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
             <div className="absolute bottom-0 left-0 -mb-10 -ml-10 w-40 h-40 bg-pink-500/10 rounded-full blur-3xl pointer-events-none"></div>
             <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Send a Message</h3>
-            <form className="space-y-5 relative z-10" onSubmit={handleSubmit}>
+            <form ref={formRef} className="space-y-5 relative z-10" onSubmit={handleSubmit}>
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" htmlFor="name">Name</label>
                 <input
@@ -166,14 +195,20 @@ export default function Contact() {
                   onChange={handleChange}
                 ></textarea>
               </div>
+              {statusMessage && (
+                <p className={`text-sm ${statusType === 'success' ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
+                  {statusMessage}
+                </p>
+              )}
               <motion.button
-                className="w-full py-3.5 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold text-center shadow-lg shadow-purple-500/20 hover:shadow-purple-500/40 hover:opacity-90 transition-all duration-300 transform hover:-translate-y-0.5"
+                className="w-full py-3.5 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold text-center shadow-lg shadow-purple-500/20 hover:shadow-purple-500/40 hover:opacity-90 transition-all duration-300 transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70"
                 type="submit"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
+                whileHover={{ scale: isSubmitting ? 1 : 1.02 }}
+                whileTap={{ scale: isSubmitting ? 1 : 0.98 }}
                 transition={{ type: "spring", stiffness: 300 }}
+                disabled={isSubmitting}
               >
-                Send Message <i className="fa-regular fa-paper-plane ml-2"></i>
+                {isSubmitting ? 'Sending...' : 'Send Message'} <i className="fa-regular fa-paper-plane ml-2"></i>
               </motion.button>
             </form>
           </motion.div>

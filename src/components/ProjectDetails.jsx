@@ -1,9 +1,16 @@
 import React, { useEffect } from "react";
+import { useParams, Navigate } from "react-router-dom";
 import CustomCursor from "../components/CustomCursor";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 
-const ProjectDetails = ({ project }) => {
+const ProjectDetails = ({ projects }) => {
+  const { projectId } = useParams();
+  const project = projects.find((item) => String(item.id) === projectId);
+
+  if (!project) {
+    return <Navigate to="/" replace />;
+  }
   useEffect(() => {
     // Theme handling
     const htmlElement = document.documentElement;
@@ -54,8 +61,7 @@ const ProjectDetails = ({ project }) => {
 
               {/* Project Info */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16 items-start">
-                {/* Left */}
-                <div>
+                <div className="rounded-[2rem] border border-gray-200/70 dark:border-gray-700/70 bg-white/70 dark:bg-surface-dark/70 p-8 shadow-xl shadow-purple-900/5 backdrop-blur-xl">
                   <div className="flex items-center gap-3 mb-4 flex-wrap">
                     <span className="px-3 py-1 rounded-full text-xs font-semibold bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300 border border-purple-200 dark:border-purple-800/50">
                       {project.type}
@@ -74,6 +80,17 @@ const ProjectDetails = ({ project }) => {
                   <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed mb-8">
                     {project.brief}
                   </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                    <div className="rounded-2xl border border-gray-200 dark:border-gray-700/70 bg-white/80 dark:bg-[#120b20] p-4">
+                      <p className="text-xs uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400">Project Type</p>
+                      <p className="mt-1 font-semibold text-gray-900 dark:text-white">{project.type}</p>
+                    </div>
+                    <div className="rounded-2xl border border-gray-200 dark:border-gray-700/70 bg-white/80 dark:bg-[#120b20] p-4">
+                      <p className="text-xs uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400">Timeline</p>
+                      <p className="mt-1 font-semibold text-gray-900 dark:text-white">{project.Date}</p>
+                    </div>
+                  </div>
 
                   <div className="flex flex-col sm:flex-row gap-4">
                     {project.url && (
@@ -101,19 +118,23 @@ const ProjectDetails = ({ project }) => {
                   </div>
                 </div>
 
-                {/* Right - Project Image */}
-                <div className="relative w-full h-64 sm:h-96 rounded-2xl overflow-hidden shadow-2xl">
+                <div className="relative w-full h-64 sm:h-[28rem] rounded-[2rem] overflow-hidden shadow-2xl border border-white/20 dark:border-gray-700/40">
                   <img
                     src={project.image}
                     alt={project.name}
                     className="w-full h-full object-cover"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+                  <div className="absolute bottom-0 left-0 right-0 p-6">
+                    <p className="text-sm font-semibold uppercase tracking-[0.25em] text-purple-200">Featured Build</p>
+                    <p className="mt-2 text-2xl font-bold text-white">{project.name}</p>
+                  </div>
                 </div>
               </div>
 
               {/* Tech Stack */}
-              <div className="mb-20">
-                <div className="bg-white/60 dark:bg-surface-dark/60 backdrop-blur-xl rounded-2xl p-6 sm:p-8 border border-gray-200 dark:border-gray-700 shadow-sm">
+              <div className="mb-20 space-y-8">
+                <div className="rounded-[2rem] border border-gray-200/70 dark:border-gray-700/70 bg-white/70 dark:bg-surface-dark/70 backdrop-blur-xl p-6 sm:p-8 shadow-xl shadow-purple-900/5">
                   <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
                     <i className="fa-solid fa-layer-group text-purple-600 dark:text-purple-400"></i>
                     Tech Stack
@@ -131,6 +152,38 @@ const ProjectDetails = ({ project }) => {
                         </span>
                       </div>
                     ))}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div className="rounded-[1.5rem] border border-gray-200/70 dark:border-gray-700/70 bg-white/70 dark:bg-surface-dark/70 backdrop-blur-xl p-6 shadow-lg">
+                    <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+                      <i className="fa-solid fa-triangle-exclamation text-pink-500"></i>
+                      Challenges Faced
+                    </h3>
+                    <ul className="space-y-3 text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+                      {project.challenges?.map((challenge, index) => (
+                        <li key={index} className="flex gap-2">
+                          <span className="mt-2 h-2 w-2 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex-shrink-0"></span>
+                          <span>{challenge}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="rounded-[1.5rem] border border-gray-200/70 dark:border-gray-700/70 bg-white/70 dark:bg-surface-dark/70 backdrop-blur-xl p-6 shadow-lg">
+                    <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+                      <i className="fa-solid fa-arrow-trend-up text-purple-500"></i>
+                      Future Improvements
+                    </h3>
+                    <ul className="space-y-3 text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+                      {project.improvements?.map((improvement, index) => (
+                        <li key={index} className="flex gap-2">
+                          <span className="mt-2 h-2 w-2 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex-shrink-0"></span>
+                          <span>{improvement}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
               </div>

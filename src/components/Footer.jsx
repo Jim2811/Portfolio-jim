@@ -34,6 +34,8 @@ export default function Footer() {
               <li><a className="text-gray-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors text-sm" href="#home">Home</a></li>
               <li><a className="text-gray-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors text-sm" href="#about">About</a></li>
               <li><a className="text-gray-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors text-sm" href="#skills">Skills</a></li>
+              <li><a className="text-gray-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors text-sm" href="#education">Education</a></li>
+              <li><a className="text-gray-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors text-sm" href="#certificates">Certificates</a></li>
               <li><a className="text-gray-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors text-sm" href="#projects">Projects</a></li>
               <li><a className="text-gray-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors text-sm" href="#contact">Contact</a></li>
             </ul>

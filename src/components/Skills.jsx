@@ -69,11 +69,14 @@ export default function Skills() {
               <span className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-cyan-50 text-cyan-700 dark:bg-cyan-900/20 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800/50 hover:bg-cyan-100 dark:hover:bg-cyan-900/40 transition-colors cursor-default">
                 <i className="fa-brands fa-react text-lg"></i> React
               </span>
+              <span className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-900/20 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/40 transition-colors cursor-default">
+                <i className="fa-solid fa-code text-lg"></i> TypeScript
+              </span>
               <span className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-sky-50 text-sky-700 dark:bg-sky-900/20 dark:text-sky-300 border border-sky-200 dark:border-sky-800/50 hover:bg-sky-100 dark:hover:bg-sky-900/40 transition-colors cursor-default">
                 <i className="fa-solid fa-wind text-lg"></i> Tailwind
               </span>
               <span className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors cursor-default">
-                <span className="font-bold">N</span> Next.js (Learning)
+                <span className="font-bold">N</span> Next.js
               </span>
             </div>
           </motion.div>
@@ -99,6 +102,15 @@ export default function Skills() {
               </span>
               <span className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-green-50 text-green-800 dark:bg-green-900/20 dark:text-green-400 border border-green-200 dark:border-green-800/50 hover:bg-green-100 dark:hover:bg-green-900/40 transition-colors cursor-default">
                 <i className="fa-solid fa-database text-lg"></i> MongoDB
+              </span>
+              <span className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-slate-50 text-slate-700 dark:bg-slate-800/50 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-default">
+                <i className="fa-solid fa-database text-lg"></i> PostgreSQL
+              </span>
+              <span className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-cyan-50 text-cyan-700 dark:bg-cyan-900/20 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800/50 hover:bg-cyan-100 dark:hover:bg-cyan-900/40 transition-colors cursor-default">
+                <i className="fa-solid fa-cloud text-lg"></i> NeonDB
+              </span>
+              <span className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-violet-50 text-violet-700 dark:bg-violet-900/20 dark:text-violet-300 border border-violet-200 dark:border-violet-800/50 hover:bg-violet-100 dark:hover:bg-violet-900/40 transition-colors cursor-default">
+                <i className="fa-solid fa-layer-group text-lg"></i> Prisma
               </span>
             </div>
           </motion.div>

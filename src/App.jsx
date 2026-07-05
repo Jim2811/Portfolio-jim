@@ -9,6 +9,7 @@ import Projects from './components/Projects';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
+import EducationExperience from './components/EducationExperience';
 function App() {
   // Enable smooth scrolling
   useLenis();
@@ -32,7 +33,7 @@ function App() {
   }, []);
 
   return (
-    <div className="bg-background-light dark:bg-background-dark text-gray-800 dark:text-gray-100 font-body transition-colors duration-300 min-h-screen flex flex-col overflow-x-hidden">
+    <div className="theme-shell bg-[var(--bg)] text-[var(--text)] font-body transition-colors duration-500 min-h-screen flex flex-col overflow-x-hidden">
       <div className="fixed inset-0 z-0 pointer-events-none bg-grid"></div>
       <div className="fixed top-0 left-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-[100px] pointer-events-none dark:bg-purple-900/20 bg-blur-1"></div>
       <div className="fixed bottom-0 right-1/4 w-96 h-96 bg-pink-500/20 rounded-full blur-[100px] pointer-events-none dark:bg-pink-900/20 bg-blur-2"></div>
@@ -41,6 +42,7 @@ function App() {
         <Home />
         <About />
         <Skills />
+        <EducationExperience />
         <Projects />
         <Contact />
       </main>
