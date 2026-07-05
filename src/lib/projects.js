@@ -103,4 +103,37 @@ export const projects = [
       "Introduce audio pronunciation and personalized learning paths.",
     ],
   },
+  {
+    id: 4,
+    name: "DevPulse",
+    type: "Back-End",
+    Date: "January 2026",
+    brief:
+      "A collaborative internal tech issue and feature tracker API. Built with Node.js and PostgreSQL, featuring secure JWT authentication and role-based access control.",
+    features: [
+      "Secure user authentication and JWT-based authorization.",
+      "Role-based access control for Contributors and Maintainers.",
+      "CRUD operations for bug reports and feature requests.",
+      "Advanced raw SQL querying with sorting and filtering, implemented without ORMs.",
+    ],
+    stack: [
+      { icon: "fa-brands fa-node-js text-[#68A063]", text: "Node.js" },
+      { icon: "fa-solid fa-code text-[#3178C6]", text: "TypeScript" },
+      { icon: "fa-solid fa-server text-gray-400", text: "Express.js" },
+      { icon: "fa-solid fa-database text-[#336791]", text: "PostgreSQL" },
+    ],
+    url: "https://thisisgamer45-3268105.postman.co/workspace/This-Is-Gamer's-Workspace~7b584b0c-4f58-47ca-8044-d4f05166ed83/collection/54842373-d801b128-0429-46e5-8756-3eb8272e474e?action=share&creator=54842373https://thisisgamer45-3268105.postman.co/workspace/This-Is-Gamer's-Workspace~7b584b0c-4f58-47ca-8044-d4f05166ed83/collection/54842373-d801b128-0429-46e5-8756-3eb8272e474e?action=share&creator=54842373",
+    github: "https://github.com/Jim2811/dev-pulse-backend.git",
+    image: "https://i.postimg.cc/ZK5w9yXY/image.png",
+    challenges: [
+      "Executing relational data fetching strictly using raw SQL pool.query() without JOINs.",
+      "Implementing conditional authorization logic (e.g., Contributors updating only their open issues).",
+      "Structuring a modular and scalable Express.js architecture with TypeScript.",
+    ],
+    improvements: [
+      "Implement WebSockets for real-time issue status updates.",
+      "Add automated endpoint testing using Jest and Supertest.",
+      "Introduce file upload capabilities for bug reproduction attachments.",
+    ],
+  },
 ];
